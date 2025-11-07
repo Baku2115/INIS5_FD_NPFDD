@@ -35,6 +35,7 @@ function getWeather (){
         weatherImg.src = `https://openweathermap.org/img/wn/${response.data.weather[0].icon}@2x.png`;
         temp.textContent  = `${Math.round(response.data.main.temp)}°C`;
         weatherDesc.textContent = `${response.data.weather[0].description}`;
+        weatherDesc.classList.add('description_red');
         feelsLike.textContent = `${Math.round(response.data.main.feels_like)}°C`;
         pressure.textContent = `${response.data.main.pressure}hPa`;
         humidity.textContent = `${response.data.main.humidity}%`;
@@ -69,6 +70,7 @@ function getWeather (){
         errorMsg.textContent = `${error.response.data.message}`;
         weatherImg.src = '';
         pollutionImg.style.backgroundColor = 'transparent';
+        weatherDesc.classList.remove('description_red');
 
     }).finally(() =>{
         input.value = '';
